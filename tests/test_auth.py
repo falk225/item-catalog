@@ -93,7 +93,7 @@ def google_app(tmp_path: Path) -> Flask:
 
 
 def _fake_token(sub: str = "g-123", **info: Any) -> dict[str, Any]:
-    return {"userinfo": {"sub": sub, "name": "Grace", "email": "grace@example.com", **info}}
+    return {"userinfo": {"sub": sub, "name": "Grace", **info}}
 
 
 def test_google_callback_creates_then_reuses_user(google_app: Flask) -> None:
@@ -103,12 +103,12 @@ def test_google_callback_creates_then_reuses_user(google_app: Flask) -> None:
         with patch(target, return_value=_fake_token()):
             client.get("/auth/google/callback")
             client.post("/auth/logout")
-            # Email changed at Google: still the same account, keyed by `sub`.
-            with patch(target, return_value=_fake_token(email="new@example.com")):
+            # Name changed at Google: still the same account, keyed by `sub`.
+            with patch(target, return_value=_fake_token(name="Grace H.")):
                 client.get("/auth/google/callback")
         users = db.session.execute(db.select(User).filter_by(google_sub="g-123")).scalars().all()
         assert len(users) == 1
-        assert users[0].email == "new@example.com"
+        assert users[0].name == "Grace H."
         with client.session_transaction() as sess:
             assert sess["user_id"] == users[0].id
 
@@ -155,3 +155,43 @@ def test_behind_nginx_prefix_urls_and_next_keep_prefix(tmp_path: Path) -> None:
 def test_proxy_headers_ignored_unless_trusted(client: FlaskClient) -> None:
     page = client.get("/", headers=PROXY_HEADERS).get_data(as_text=True)
     assert 'href="/static/style.css"' in page
+
+
+def test_account_requires_login(client: FlaskClient) -> None:
+    resp = client.get("/auth/account")
+    assert resp.status_code == 302 and "/auth/login" in resp.headers["Location"]
+
+
+def test_delete_account_removes_only_your_data(client: FlaskClient) -> None:
+    alice, bob = add_user("Alice"), add_user("Bob")
+    db.session.add(Category(name="Alice stuff", owner=alice))
+    db.session.add(Category(name="Bob stuff", owner=bob))
+    db.session.commit()
+    alice_id = alice.id
+    login(client, alice)
+
+    page = client.get("/auth/account").get_data(as_text=True)
+    assert "1 category" in page and "Delete my account" in page
+
+    client.post("/auth/account")
+    db.session.expire_all()
+    assert db.session.get(User, alice_id) is None
+    assert db.session.execute(db.select(Category).filter_by(name="Alice stuff")).first() is None
+    assert db.session.execute(db.select(Category).filter_by(name="Bob stuff")).first() is not None
+    with client.session_transaction() as sess:
+        assert "user_id" not in sess
+
+
+def test_privacy_page(tmp_path: Path) -> None:
+    client = make_app(tmp_path, CONTACT_URL="https://example.com/#contact").test_client()
+    html = client.get("/privacy").get_data(as_text=True)
+    assert "Limited Use" in html
+    assert 'href="https://example.com/#contact"' in html
+    assert 'href="/privacy"' in client.get("/").get_data(as_text=True)
+
+
+def test_google_scope_excludes_email(google_app: Flask) -> None:
+    from item_catalog.extensions import oauth
+
+    with google_app.app_context():
+        assert oauth.google.client_kwargs["scope"] == "openid profile"

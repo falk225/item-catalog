@@ -13,6 +13,7 @@
     </form>
     <p class="muted">A demo account is yours alone and is removed after a day.</p>
   {% endif %}
+  <p class="muted">Signing in with Google shares only your name and an account ID with this app. <a href="{{ url_for('catalog.privacy') }}">Privacy policy</a>.</p>
   {% if not google_enabled and not demo_enabled %}
     <p>Sign-in isn't configured on this server.</p>
   {% endif %}

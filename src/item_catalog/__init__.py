@@ -42,6 +42,8 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         GOOGLE_CLIENT_ID=os.environ.get("GOOGLE_CLIENT_ID"),
         GOOGLE_CLIENT_SECRET=os.environ.get("GOOGLE_CLIENT_SECRET"),
         DEMO_LOGIN_ENABLED=_env_flag("DEMO_LOGIN_ENABLED", default=False),
+        # Where the privacy page sends questions (e.g. the operator's contact page).
+        CONTACT_URL=os.environ.get("CONTACT_URL"),
         TRUST_PROXY=_env_flag("TRUST_PROXY", default=False),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
@@ -76,7 +78,8 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             client_id=app.config["GOOGLE_CLIENT_ID"],
             client_secret=app.config["GOOGLE_CLIENT_SECRET"],
             server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
-            client_kwargs={"scope": "openid email profile"},
+            # Only the account ID and display name: no email, nothing else.
+            client_kwargs={"scope": "openid profile"},
         )
 
     app.register_blueprint(auth.bp)

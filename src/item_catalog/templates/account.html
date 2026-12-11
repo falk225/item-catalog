@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your account · Item Catalog{% endblock %}
+{% block content %}
+<h1>Your account</h1>
+<p>Everything this app stores about you:</p>
+<ul>
+  <li>Display name: <strong>{{ g.user.name }}</strong></li>
+  <li>Signed in with: {{ "a demo account" if g.user.is_demo else "Google (your account ID, not your email)" }}</li>
+  <li>{{ g.user.categories|length }} categor{{ "y" if g.user.categories|length == 1 else "ies" }}
+      and {{ g.user.items|length }} item{{ "" if g.user.items|length == 1 else "s" }} you created</li>
+</ul>
+<h2>Delete your account</h2>
+<p>This deletes your account and every category and item you created, immediately.
+It can't be undone.</p>
+<form method="post" class="actions">
+  {{ form.hidden_tag() }}
+  <button type="submit" class="danger">Delete my account</button>
+  <a href="{{ url_for('catalog.index') }}">Cancel</a>
+</form>
+<p class="muted">See also the <a href="{{ url_for('catalog.privacy') }}">privacy policy</a>.</p>
+{% endblock %}

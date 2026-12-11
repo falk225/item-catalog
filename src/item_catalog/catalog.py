@@ -128,3 +128,8 @@ def item_delete(item_id: int) -> str | Response:
         flash(f"Deleted {item.name}.")
         return redirect(url_for("catalog.category", category_id=category_id))
     return render_template("confirm_delete.html", form=form, thing=item.name, detail=None)
+
+
+@bp.get("/privacy")
+def privacy() -> str:
+    return render_template("privacy.html")

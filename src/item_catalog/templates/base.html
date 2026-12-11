@@ -11,7 +11,7 @@
     <a class="brand" href="{{ url_for('catalog.index') }}">Item Catalog</a>
     <nav>
       {% if g.user %}
-        <span class="who">{{ g.user.name }}</span>
+        <a class="who" href="{{ url_for('auth.account') }}" title="Your account">{{ g.user.name }}</a>
         <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
           {{ logout_form.hidden_tag() }}
           <button type="submit" class="link">Sign out</button>
@@ -32,7 +32,8 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">
-    <a href="{{ url_for('api.categories') }}">JSON API</a>
+    <a href="{{ url_for('api.categories') }}">JSON API</a> ·
+    <a href="{{ url_for('catalog.privacy') }}">Privacy</a>
   </footer>
 </body>
 </html>

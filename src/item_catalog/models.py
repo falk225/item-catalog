@@ -19,7 +19,6 @@ class User(db.Model):  # type: ignore[name-defined,misc]
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(250))
-    email: Mapped[str | None] = mapped_column(String(250))
     # Google's stable account id (the OIDC "sub" claim). Email can change; sub can't.
     google_sub: Mapped[str | None] = mapped_column(String(255), unique=True)
     is_demo: Mapped[bool] = mapped_column(default=False)

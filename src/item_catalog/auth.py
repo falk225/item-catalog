@@ -115,8 +115,8 @@ def google_callback() -> Response:
     if user is None:
         user = User(google_sub=sub, name=info.get("name") or "Google user")
         db.session.add(user)
+    # Keep the display name current; it's shown as the owner of what you create.
     user.name = info.get("name") or user.name
-    user.email = info.get("email")
     db.session.commit()
 
     next_url = safe_next(session.get("next"))
@@ -153,3 +153,19 @@ def logout() -> Response:
     session.clear()
     flash("Signed out." if was_signed_in else "You were not signed in.")
     return redirect(url_for("catalog.index"))
+
+
+@bp.route("/account", methods=["GET", "POST"])
+@login_required
+def account() -> str | Response:
+    """Show what we hold about you, and let you delete it all."""
+    form = ConfirmForm()
+    if form.validate_on_submit():
+        user = g.user
+        # Cascades to the user's categories and items (see models.User).
+        db.session.delete(user)
+        db.session.commit()
+        session.clear()
+        flash("Your account and everything you created have been deleted.")
+        return redirect(url_for("catalog.index"))
+    return render_template("account.html", form=form)

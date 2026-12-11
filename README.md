@@ -12,6 +12,7 @@ can be compared side by side; the comparison is the point of the project.
 
 - Browse categories (with item counts) and the items in each
 - Sign in with Google (OpenID Connect), or with a throwaway demo account
+- Delete your account and everything you created, from your account page
 - Create, rename and delete your own categories; add, edit and delete items in them
 - JSON API: `/api/categories`, `/api/categories/<id>`, `/api/items/<id>`
 
@@ -21,7 +22,7 @@ can be compared side by side; the comparison is the point of the project.
 |---|---|---|
 | **Secrets** | Database passwords, the cookie-signing key and (for a week) the Google OAuth client file were committed to the repo | Everything comes from environment variables; `.env` is git-ignored; the app refuses to start in production without `SECRET_KEY` |
 | **Sign-in** | Hand-rolled OAuth flow mixing two libraries (`oauth2client`, deprecated since 2017, and `google_auth_oauthlib`); `OAUTHLIB_INSECURE_TRANSPORT=1` set at import time | Authlib OpenID Connect client: state, nonce and ID-token signature checked by the library; HTTPS-only cookies |
-| **User identity** | Looked up by email | Keyed on Google's stable account ID (`sub`); email can change |
+| **User data** | Stored name and email, keyed on email | Asks Google only for `openid profile`: stores an account ID and display name, never email. Privacy page, and self-service account deletion |
 | **CSRF** | A config flag that nothing used | Flask-WTF CSRF tokens on every form; sign-out and deletes are POST-only |
 | **Authorization** | Decorators that flash and redirect | `404` if it doesn't exist, `403` if it isn't yours; tested for every write route |
 | **Database session** | One global SQLAlchemy session shared by every request | Flask-SQLAlchemy's per-request session; SQLAlchemy 2.0 typed models |
@@ -32,7 +33,7 @@ can be compared side by side; the comparison is the point of the project.
 | **Bugs** | Signing out while signed out crashed (`if isLoggedIn:` tested the function object, which is always true) | Covered by a test |
 | **Front end** | Bootstrap and jQuery from CDNs, auto-expanding cards via inline JS | One small stylesheet, no JavaScript, a strict Content-Security-Policy, light and dark themes |
 | **Running it** | Flask dev server on `0.0.0.0:8000` | gunicorn behind nginx, hardened systemd unit |
-| **Tests / CI** | None | pytest (35 tests), ruff, mypy `--strict`, GitHub Actions |
+| **Tests / CI** | None | pytest (39 tests), ruff, mypy `--strict`, GitHub Actions |
 
 ## Running locally
 

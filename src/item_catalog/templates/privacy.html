@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Privacy policy · Item Catalog{% endblock %}
+{% block content %}
+<h1>Privacy policy</h1>
+<p class="muted">Last updated: December 11, 2026</p>
+
+<p>Item Catalog is a small demonstration app. Anyone can browse it; signing in
+lets you create your own categories and items.</p>
+
+<h2>What we collect</h2>
+<p>If you sign in with Google, the app asks Google only for your basic profile
+(the <code>openid</code> and <code>profile</code> permissions). From that it
+stores two things:</p>
+<ul>
+  <li>your Google <strong>account ID</strong>, an opaque number, so it can recognize you next time, and</li>
+  <li>your <strong>display name</strong>, which is shown as the owner of what you create.</li>
+</ul>
+<p>It does not receive or store your email address, password, contacts, photo,
+or anything else from your Google account.</p>
+<p>If you use a demo account instead, nothing about you is collected. Demo
+accounts and everything made with them are deleted after about a day.</p>
+
+<h2>What you create is public</h2>
+<p>Categories and items you add, and your display name next to them, are visible
+to everyone on the site and through its public JSON API.</p>
+
+<h2>Cookies and logs</h2>
+<p>The app sets one cookie, which keeps you signed in. There is no analytics,
+advertising or tracking, and no third-party scripts. Like any web server, the
+server keeps standard access logs (IP address, time and page requested) for
+operating and securing the site.</p>
+
+<h2>Sharing</h2>
+<p>Nothing is sold, shared with anyone, or used for advertising. The app's use of
+information received from Google APIs adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+including the Limited Use requirements.</p>
+
+<h2>Deleting your data</h2>
+<p>Signed in, open <strong>your account</strong> (your name at the top of the
+page) and choose <em>Delete my account</em>. Your account and everything you
+created are removed immediately. You can also remove the app's access at
+<a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</p>
+
+{% if config.CONTACT_URL %}
+<h2>Questions</h2>
+<p><a href="{{ config.CONTACT_URL }}">Contact the site owner</a>.</p>
+{% endif %}
+{% endblock %}
