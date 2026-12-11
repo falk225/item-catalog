@@ -43,7 +43,7 @@ systemctl restart item-catalog
 systemctl start item-catalog-prune.timer
 
 for _ in $(seq 1 20); do
-    curl -fsS -o /dev/null http://127.0.0.1:8001/healthz && break
+    curl -fs -o /dev/null http://127.0.0.1:8001/healthz && break
     sleep 0.5
 done
 curl -fsS http://127.0.0.1:8001/healthz >/dev/null || {
