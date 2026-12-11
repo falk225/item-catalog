@@ -4,15 +4,24 @@
 
 ## Next
 
-- [ ] Evan: create the Google OAuth client (separate Cloud project, Web
-      application, redirect URI
-      `https://evanfalkenstine.net/ItemCatalog/auth/google/callback`), put the
-      ID and secret in `/etc/item-catalog.env` on the server, then
-      `sudo systemctl restart item-catalog` and test a real sign-in.
 - [ ] Push to GitHub as a fresh public repo. **Order matters:** make the old
       GitHub repo `falk225/ItemCatalog` private *first*, because DECISIONS
       D001 and CLAUDE.md describe the old repo's leaked history.
 - [ ] Link it from the portfolio site; screenshots for the README.
+
+## 2026-12-11: Google sign-in live; privacy page; no email
+
+- OAuth client in the existing 2018 `ItemCatalog` Cloud project (old
+  credentials all deleted first). Consent screen: External, In production,
+  scopes `openid` + `userinfo.profile` only, privacy policy
+  `https://evanfalkenstine.net/ItemCatalog/privacy`, redirect URI
+  `https://evanfalkenstine.net/ItemCatalog/auth/google/callback`.
+- Client ID/secret entered by Evan directly into `/etc/item-catalog.env`
+  (never in a session). Verified: values present (lengths only), redirect
+  to Google carries the right callback, scope, state and nonce; Evan signed
+  in with Google successfully; no errors in the service log.
+- Scope cut to `openid profile`; `users.email` dropped (migration
+  `38e0a25c54ba`). Added `/privacy` and `/auth/account` (self-service delete).
 
 ## 2026-12-11: deployed to evanfalkenstine.net/ItemCatalog
 
