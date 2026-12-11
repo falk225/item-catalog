@@ -4,10 +4,20 @@
 
 ## Next
 
-- [ ] Push to GitHub as a fresh public repo. **Order matters:** make the old
-      GitHub repo `falk225/ItemCatalog` private *first*, because DECISIONS
-      D001 and CLAUDE.md describe the old repo's leaked history.
 - [ ] Link it from the portfolio site; screenshots for the README.
+
+## 2026-12-11: public on GitHub
+
+- Old repo `falk225/ItemCatalog` made private (verified anonymously: repo
+  page, old commit by SHA and API all 404).
+- New public repo https://github.com/falk225/item-catalog (remote `github`;
+  `origin` stays the NAS). First Actions run green: ruff, format, mypy,
+  39 tests, 94% coverage.
+- GitHub blocks pushes exposing Evan's email, so the 5 commits were rewritten
+  to the no-reply address (content unchanged; NAS force-updated with lease).
+  This repo's `user.email` is set to the no-reply address.
+- Pushing needs `gh` credentials: `git -c credential.helper='!gh auth git-credential' push github main`
+  (token has the `workflow` scope, required for `.github/workflows`).
 
 ## 2026-12-11: Google sign-in live; privacy page; no email
 
