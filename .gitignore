@@ -1,0 +1,23 @@
+# Credentials and local config: never commit
+.env
+.env.*
+!.env.example
+client_secret*.json
+*.pem
+*.key
+
+# Local data
+instance/
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/

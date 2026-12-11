@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Item Catalog{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('catalog.index') }}">Item Catalog</a>
+    <nav>
+      {% if g.user %}
+        <span class="who">{{ g.user.name }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+          {{ logout_form.hidden_tag() }}
+          <button type="submit" class="link">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login', next=request.full_path) }}">Sign in</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes" role="status">
+          {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <a href="{{ url_for('api.categories') }}">JSON API</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# DRAFT, not installed yet. Target: /etc/systemd/system/item-catalog.service
+[Unit]
+Description=Item Catalog (gunicorn)
+After=network.target
+
+[Service]
+User=itemcatalog
+Group=itemcatalog
+WorkingDirectory=/opt/item-catalog
+# Holds SECRET_KEY, GOOGLE_CLIENT_ID/SECRET, DATABASE_URL, TRUST_PROXY=1,
+# DEMO_LOGIN_ENABLED. Owned by root, mode 600.
+EnvironmentFile=/etc/item-catalog.env
+ExecStart=/opt/item-catalog/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 item_catalog.wsgi:app
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# The SQLite file lives here (DATABASE_URL=sqlite:////var/lib/item-catalog/catalog.db).
+ReadWritePaths=/var/lib/item-catalog
+
+[Install]
+WantedBy=multi-user.target

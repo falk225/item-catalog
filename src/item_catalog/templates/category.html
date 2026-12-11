@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} · Item Catalog{% endblock %}
+{% block content %}
+{% set owns = g.user and g.user.id == category.owner_id %}
+<p class="crumb"><a href="{{ url_for('catalog.index') }}">All categories</a></p>
+<div class="page-head">
+  <h1>{{ category.name }}</h1>
+  {% if owns %}
+  <div class="actions">
+    <a class="button" href="{{ url_for('catalog.item_new', category_id=category.id) }}">Add item</a>
+    <a href="{{ url_for('catalog.category_edit', category_id=category.id) }}">Rename</a>
+    <a class="danger" href="{{ url_for('catalog.category_delete', category_id=category.id) }}">Delete</a>
+  </div>
+  {% endif %}
+</div>
+<p class="muted">Curated by {{ category.owner.name }}</p>
+{% if category.items %}
+<ul class="cards">
+  {% for item in category.items %}
+  <li class="card">
+    <span class="card-title">{{ item.name }}</span>
+    {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+    {% if g.user and g.user.id == item.owner_id %}
+    <div class="actions">
+      <a href="{{ url_for('catalog.item_edit', item_id=item.id) }}">Edit</a>
+      <a class="danger" href="{{ url_for('catalog.item_delete', item_id=item.id) }}">Delete</a>
+    </div>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No items in this category yet.</p>
+{% endif %}
+{% endblock %}

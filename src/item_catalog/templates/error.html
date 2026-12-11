@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Item Catalog{% endblock %}
+{% block content %}
+<h1>{{ code }} {{ name }}</h1>
+{% if code == 403 %}<p>You can only change things you created.</p>
+{% elif code == 404 %}<p>That page doesn't exist.</p>{% endif %}
+<p><a href="{{ url_for('catalog.index') }}">Back to all categories</a></p>
+{% endblock %}

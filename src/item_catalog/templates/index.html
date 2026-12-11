@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h1>Categories</h1>
+  {% if g.user %}<a class="button" href="{{ url_for('catalog.category_new') }}">New category</a>{% endif %}
+</div>
+{% if rows %}
+<ul class="cards">
+  {% for cat, count in rows %}
+  <li class="card">
+    <a class="card-title" href="{{ url_for('catalog.category', category_id=cat.id) }}">{{ cat.name }}</a>
+    <span class="badge">{{ count }} item{{ '' if count == 1 else 's' }}</span>
+    <span class="muted">by {{ cat.owner.name }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No categories yet.</p>
+{% endif %}
+{% if not g.user %}<p class="muted">Sign in to create categories and items of your own.</p>{% endif %}
+{% endblock %}
