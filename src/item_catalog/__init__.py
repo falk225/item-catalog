@@ -27,14 +27,18 @@ def _env_flag(name: str, default: bool) -> bool:
 
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     app = Flask(__name__, instance_relative_config=True)
-    Path(app.instance_path).mkdir(parents=True, exist_ok=True)
+
+    database_url = os.environ.get("DATABASE_URL")
+    if not database_url:
+        # Local default. Only create the instance folder when it's used: in
+        # production the install directory is read-only (systemd ProtectSystem).
+        Path(app.instance_path).mkdir(parents=True, exist_ok=True)
+        database_url = f"sqlite:///{Path(app.instance_path) / 'catalog.db'}"
 
     # All configuration comes from the environment. Nothing secret lives in the repo.
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY"),
-        SQLALCHEMY_DATABASE_URI=os.environ.get(
-            "DATABASE_URL", f"sqlite:///{Path(app.instance_path) / 'catalog.db'}"
-        ),
+        SQLALCHEMY_DATABASE_URI=database_url,
         GOOGLE_CLIENT_ID=os.environ.get("GOOGLE_CLIENT_ID"),
         GOOGLE_CLIENT_SECRET=os.environ.get("GOOGLE_CLIENT_SECRET"),
         DEMO_LOGIN_ENABLED=_env_flag("DEMO_LOGIN_ENABLED", default=False),

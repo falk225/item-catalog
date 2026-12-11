@@ -1,13 +1,18 @@
-# DRAFT. Deletes demo accounts older than a day. Run by item-catalog-prune.timer.
+# Installed by deploy/deploy.sh. Deletes demo accounts older than a day.
+# Run by item-catalog-prune.timer.
 [Unit]
 Description=Prune Item Catalog demo accounts
 
 [Service]
 Type=oneshot
 User=itemcatalog
-WorkingDirectory=/opt/item-catalog
+Group=itemcatalog
+WorkingDirectory=/var/lib/item-catalog
 EnvironmentFile=/etc/item-catalog.env
 Environment=FLASK_APP=item_catalog
-ExecStart=/opt/item-catalog/.venv/bin/flask prune-demo --hours 24
+ExecStart=/opt/item-catalog/venv/bin/flask prune-demo --hours 24
+NoNewPrivileges=true
+PrivateTmp=true
 ProtectSystem=strict
+ProtectHome=true
 ReadWritePaths=/var/lib/item-catalog

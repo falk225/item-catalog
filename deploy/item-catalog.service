@@ -1,4 +1,4 @@
-# DRAFT, not installed yet. Target: /etc/systemd/system/item-catalog.service
+# Installed by deploy/deploy.sh as /etc/systemd/system/item-catalog.service
 [Unit]
 Description=Item Catalog (gunicorn)
 After=network.target
@@ -6,17 +6,21 @@ After=network.target
 [Service]
 User=itemcatalog
 Group=itemcatalog
-WorkingDirectory=/opt/item-catalog
-# Holds SECRET_KEY, GOOGLE_CLIENT_ID/SECRET, DATABASE_URL, TRUST_PROXY=1,
-# DEMO_LOGIN_ENABLED. Owned by root, mode 600.
+WorkingDirectory=/var/lib/item-catalog
+# SECRET_KEY, GOOGLE_CLIENT_ID/SECRET, DATABASE_URL, TRUST_PROXY=1,
+# DEMO_LOGIN_ENABLED. Owned by root, mode 600 (systemd reads it as root).
 EnvironmentFile=/etc/item-catalog.env
-ExecStart=/opt/item-catalog/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 item_catalog.wsgi:app
+Environment=FLASK_APP=item_catalog
+# Apply migrations, and load the example catalog if the database is empty.
+ExecStartPre=/opt/item-catalog/venv/bin/flask db upgrade
+ExecStartPre=/opt/item-catalog/venv/bin/flask seed
+ExecStart=/opt/item-catalog/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8001 item_catalog.wsgi:app
 Restart=on-failure
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-# The SQLite file lives here (DATABASE_URL=sqlite:////var/lib/item-catalog/catalog.db).
+# The SQLite database lives here (DATABASE_URL=sqlite:////var/lib/item-catalog/catalog.db).
 ReadWritePaths=/var/lib/item-catalog
 
 [Install]

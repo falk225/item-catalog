@@ -63,10 +63,19 @@ uv run mypy
 
 ## Deploying
 
-`deploy/` has a systemd unit for gunicorn, an hourly timer that removes demo
-accounts older than a day (`flask prune-demo`), and an nginx `location` block
-for serving the app under a path prefix. Configuration goes in an environment
-file readable only by root; see `.env.example` for the variables.
+The app runs at `/ItemCatalog` on an existing nginx host: gunicorn on
+localhost, nginx in front, SQLite in `/var/lib/item-catalog`.
+
+```bash
+ssh <host> 'sudo bash -s' < deploy/server-setup.sh   # once: user, dirs, env file
+deploy/deploy.sh <host>                               # each release (committed HEAD)
+```
+
+`deploy.sh` ships the committed tree, installs dependencies pinned by hash
+from `uv.lock`, runs migrations on service start, waits for `/healthz`, and
+reloads nginx only if `nginx -t` passes. Configuration lives in
+`/etc/item-catalog.env` (root, mode 600); see `.env.example`. An hourly
+systemd timer removes demo accounts older than a day.
 
 ## Layout
 

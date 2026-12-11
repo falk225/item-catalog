@@ -1,4 +1,4 @@
-# DRAFT
+# Installed by deploy/deploy.sh
 [Unit]
 Description=Hourly Item Catalog demo prune
 
