@@ -1,10 +1,19 @@
 # Progress
 
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-11 (checkpoint after portfolio card)
 
 ## Next
 
-- [ ] Link it from the portfolio site; screenshots for the README.
+- [x] Linked from the portfolio site: card + write-up at
+      https://evanfalkenstine.net/projects/item-catalog/ (2026-12-11; Evan
+      reviewing the copy live).
+- [ ] Screenshots in this README (the portfolio's capture script,
+      `portfolio/media-src/itemcatalog-shot.mjs`, can produce them).
+- [ ] Optional, Evan: delete the old private GitHub repo `falk225/ItemCatalog`
+      and the old server's Lightsail snapshot (holds the 2019 DB).
+- [ ] Decide whether to record D006–D008 (see session notes): no email
+      collected; mount at `/ItemCatalog` on one canonical host; commits use the
+      GitHub no-reply address.
 
 ## 2026-12-11: public on GitHub
 
