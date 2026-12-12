@@ -1,12 +1,12 @@
 # Progress
 
-**Last updated:** 2026-12-11 (UI polish, 2018 effects restored)
+**Last updated:** 2026-12-11 (session wrap: redesign live, portfolio card refreshed)
 
 ## Next
 
 - [x] Linked from the portfolio site: card + write-up at
-      https://evanfalkenstine.net/projects/item-catalog/ (2026-12-11; Evan
-      reviewing the copy live).
+      https://evanfalkenstine.net/projects/item-catalog/; image and copy
+      refreshed for the redesign (portfolio `f9be4ad`).
 - [ ] Screenshots in this README (the portfolio's capture script,
       `portfolio/media-src/itemcatalog-shot.mjs`, can produce them).
 - [ ] Optional, Evan: delete the old private GitHub repo `falk225/ItemCatalog`
@@ -29,6 +29,15 @@
 - 42 tests. Playwright check (light, dark, mobile): hover opens after 180 ms, a
   quick pass doesn't, click and tap work, dropdown opens, icon font loads, no
   console errors or CSP violations.
+- Deployed `f84df20`; read-only Playwright check on the live site (hover-open,
+  icon font on every page, no errors; CSP header unchanged). Evan: "looks good".
+- Portfolio card refreshed: home page with a card hover-opened, Bootstrap in the
+  stack, 42 tests.
+- Note: in auto mode `deploy/deploy.sh` is blocked by the safety classifier on
+  every run; Evan approves each run explicitly.
+- Live-site checks should stay read-only: demo-created categories are public
+  until the hourly prune removes them (after a day). Full interactive checks
+  run against a local throwaway DB instead.
 
 ## 2026-12-11: Bootstrap 5 restored
 
