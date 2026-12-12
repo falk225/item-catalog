@@ -1,40 +1,49 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="hero rounded-3 p-4 mb-4">
-  <h1 class="display-6 fw-semibold mb-1">Categories</h1>
-  <p class="text-body-secondary mb-0">Open a category for a preview, or jump straight to its items.</p>
-</div>
+{% set total_items = rows|sum(attribute=1) %}
+<section class="hero mb-4">
+  <h1 class="display-5 mb-2">Categories</h1>
+  <p class="lead mb-3">Browse what people have collected. Open a category for a preview.</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <span class="stat"><i class="bi bi-collection-fill" aria-hidden="true"></i> {{ rows|length }} categor{{ 'y' if rows|length == 1 else 'ies' }}</span>
+    <span class="stat"><i class="bi bi-tag-fill" aria-hidden="true"></i> {{ total_items }} item{{ '' if total_items == 1 else 's' }}</span>
+  </div>
+</section>
 {% if g.user %}
-<a class="btn btn-outline-primary w-100 mb-3" href="{{ url_for('catalog.category_new') }}">Create a new category</a>
+<a class="btn btn-outline-primary w-100 mb-3 py-2" href="{{ url_for('catalog.category_new') }}">
+  <i class="bi bi-plus-lg" aria-hidden="true"></i> Create a new category
+</a>
 {% endif %}
 {% if rows %}
-<div class="accordion shadow-sm" id="categories">
+<div class="accordion ic-accordion" id="categories" data-hover-open>
   {% for cat, count in rows %}
   <div class="accordion-item">
     <h2 class="accordion-header">
-      <button class="accordion-button collapsed gap-2" type="button" data-bs-toggle="collapse"
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
               data-bs-target="#cat-{{ cat.id }}" aria-expanded="false" aria-controls="cat-{{ cat.id }}">
-        <span class="fw-semibold">{{ cat.name }}</span>
-        <span class="badge rounded-pill text-bg-primary">{{ count }} item{{ '' if count == 1 else 's' }}</span>
-        <span class="ms-auto small text-body-secondary d-none d-sm-inline">by {{ cat.owner.name }}</span>
+        <span class="tile tone-{{ category_tone(cat.id) }}"><i class="bi bi-{{ category_icon(cat.name) }}" aria-hidden="true"></i></span>
+        <span class="d-flex flex-column gap-1 me-auto">
+          <span class="title">{{ cat.name }}</span>
+          <span class="meta">by {{ cat.owner.name }}</span>
+        </span>
+        <span class="count-pill me-2">{{ count }} item{{ '' if count == 1 else 's' }}</span>
       </button>
     </h2>
     <div id="cat-{{ cat.id }}" class="accordion-collapse collapse" data-bs-parent="#categories">
       <div class="accordion-body">
-        <p class="small text-body-secondary d-sm-none mb-2">by {{ cat.owner.name }}</p>
         {% if cat.items %}
-        <p class="mb-3">
-          {% for item in cat.items[:5] %}<span class="badge bg-body-secondary text-body border me-1 mb-1">{{ item.name }}</span>{% endfor %}
-          {% if cat.items|length > 5 %}<span class="small text-body-secondary">and {{ cat.items|length - 5 }} more</span>{% endif %}
-        </p>
+        <div class="mb-2">
+          {% for item in cat.items[:6] %}<span class="chip"><i class="bi bi-tag-fill" aria-hidden="true"></i>{{ item.name }}</span>{% endfor %}
+          {% if cat.items|length > 6 %}<span class="small text-body-secondary">+{{ cat.items|length - 6 }} more</span>{% endif %}
+        </div>
         {% else %}
-        <p class="text-body-secondary mb-3">No items yet.</p>
+        <p class="text-body-secondary small mb-3">No items yet.</p>
         {% endif %}
         <div class="d-flex flex-wrap gap-2">
-          <a class="btn btn-primary btn-sm" href="{{ url_for('catalog.category', category_id=cat.id) }}">View items</a>
+          <a class="btn btn-primary btn-sm px-3" href="{{ url_for('catalog.category', category_id=cat.id) }}">View items <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           {% if g.user and g.user.id == cat.owner_id %}
-          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('catalog.category_edit', category_id=cat.id) }}">Rename</a>
-          <a class="btn btn-outline-danger btn-sm" href="{{ url_for('catalog.category_delete', category_id=cat.id) }}">Delete</a>
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('catalog.category_edit', category_id=cat.id) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Rename</a>
+          <a class="btn btn-outline-danger btn-sm" href="{{ url_for('catalog.category_delete', category_id=cat.id) }}"><i class="bi bi-trash3" aria-hidden="true"></i> Delete</a>
           {% endif %}
         </div>
       </div>
@@ -43,7 +52,9 @@
   {% endfor %}
 </div>
 {% else %}
-<p class="text-body-secondary">No categories yet.</p>
+<div class="empty"><i class="bi bi-inbox" aria-hidden="true"></i>No categories yet.</div>
 {% endif %}
-{% if not g.user %}<p class="text-body-secondary mt-3"><a href="{{ url_for('auth.login') }}">Sign in</a> to create categories and items of your own.</p>{% endif %}
+{% if not g.user %}
+<p class="text-center text-body-secondary mt-4 mb-0"><a href="{{ url_for('auth.login') }}">Sign in</a> to create categories and items of your own.</p>
+{% endif %}
 {% endblock %}

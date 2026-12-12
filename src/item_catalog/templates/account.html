@@ -1,27 +1,29 @@
 {% extends "base.html" %}
 {% block title %}Your account · Item Catalog{% endblock %}
 {% block content %}
-<h1 class="h2 mb-3">Your account</h1>
-<div class="card shadow-sm mb-4">
-  <div class="card-header">Everything this app stores about you</div>
-  <ul class="list-group list-group-flush">
-    <li class="list-group-item">Display name: <strong>{{ g.user.name }}</strong></li>
-    <li class="list-group-item">Signed in with: {{ "a demo account" if g.user.is_demo else "Google (your account ID, not your email)" }}</li>
-    <li class="list-group-item">{{ g.user.categories|length }} categor{{ "y" if g.user.categories|length == 1 else "ies" }}
+<section class="hero mb-4">
+  <span class="tile tile-lg tone-0"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
+  <h1 class="display-6 fw-bold mb-1">Your account</h1>
+  <p class="lead mb-0">{{ g.user.name }}</p>
+</section>
+<div class="ic-card mb-4">
+  <div class="px-4 pt-3 pb-2 fw-semibold">Everything this app stores about you</div>
+  <ul class="list-group list-group-flush rounded-bottom-4">
+    <li class="list-group-item px-4"><i class="bi bi-person-fill text-primary me-2" aria-hidden="true"></i>Display name: <strong>{{ g.user.name }}</strong></li>
+    <li class="list-group-item px-4"><i class="bi bi-key-fill text-primary me-2" aria-hidden="true"></i>Signed in with: {{ "a demo account" if g.user.is_demo else "Google (your account ID, not your email)" }}</li>
+    <li class="list-group-item px-4"><i class="bi bi-collection-fill text-primary me-2" aria-hidden="true"></i>{{ g.user.categories|length }} categor{{ "y" if g.user.categories|length == 1 else "ies" }}
         and {{ g.user.items|length }} item{{ "" if g.user.items|length == 1 else "s" }} you created</li>
   </ul>
 </div>
-<div class="card border-danger-subtle shadow-sm">
-  <div class="card-body">
-    <h2 class="h5 card-title text-danger-emphasis">Delete your account</h2>
-    <p>This deletes your account and every category and item you created, immediately.
-    It can't be undone.</p>
-    <form method="post" class="d-flex flex-wrap gap-2 m-0">
-      {{ form.hidden_tag() }}
-      <button type="submit" class="btn btn-danger">Delete my account</button>
-      <a class="btn btn-outline-secondary" href="{{ url_for('catalog.index') }}">Cancel</a>
-    </form>
-  </div>
+<div class="ic-card ic-card-danger p-4">
+  <h2 class="h5 fw-bold text-danger-emphasis"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> Delete your account</h2>
+  <p>This deletes your account and every category and item you created, immediately.
+  It can't be undone.</p>
+  <form method="post" class="d-flex flex-wrap gap-2 m-0">
+    {{ form.hidden_tag() }}
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash3" aria-hidden="true"></i> Delete my account</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('catalog.index') }}">Cancel</a>
+  </form>
 </div>
 <p class="text-body-secondary mt-3">See also the <a href="{{ url_for('catalog.privacy') }}">privacy policy</a>.</p>
 {% endblock %}

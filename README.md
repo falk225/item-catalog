@@ -31,9 +31,9 @@ can be compared side by side; the comparison is the point of the project.
 | **Errors** | 404 page returned with status `200` | Real status codes; JSON errors under `/api/` |
 | **Input** | No validation | Required, trimmed, length-limited fields |
 | **Bugs** | Signing out while signed out crashed (`if isLoggedIn:` tested the function object, which is always true) | Covered by a test |
-| **Front end** | Bootstrap 4 and jQuery from third-party CDNs, cards that auto-expand via inline JS | Bootstrap 5 served by the app itself (hash-checked, no jQuery), accordions and dismissible alerts with no inline script, a strict `'self'`-only Content-Security-Policy, light and dark themes |
+| **Front end** | Bootstrap 4, jQuery and Font Awesome from third-party CDNs; cards auto-expand on hover via inline JS | Bootstrap 5 and Bootstrap Icons served by the app itself (hash-checked, no jQuery); cards still open on hover (mouse) or tap (touch) from a small external script; a strict `'self'`-only Content-Security-Policy; light and dark themes |
 | **Running it** | Flask dev server on `0.0.0.0:8000` | gunicorn behind nginx, hardened systemd unit |
-| **Tests / CI** | None | pytest (40 tests), ruff, mypy `--strict`, GitHub Actions |
+| **Tests / CI** | None | pytest (42 tests), ruff, mypy `--strict`, GitHub Actions |
 
 ## Running locally
 

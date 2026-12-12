@@ -2,43 +2,50 @@
 {% block title %}{{ category.name }} · Item Catalog{% endblock %}
 {% block content %}
 {% set owns = g.user and g.user.id == category.owner_id %}
+{% set n = category.items|length %}
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="{{ url_for('catalog.index') }}">Categories</a></li>
+    <li class="breadcrumb-item"><a href="{{ url_for('catalog.index') }}"><i class="bi bi-house-door-fill" aria-hidden="true"></i> Back to Categories</a></li>
     <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
   </ol>
 </nav>
-<div class="hero rounded-3 p-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
-  <div>
-    <h1 class="display-6 fw-semibold mb-1">{{ category.name }}</h1>
-    <p class="text-body-secondary mb-0">Curated by {{ category.owner.name }} ·
-      <span class="badge rounded-pill text-bg-primary">{{ category.items|length }} item{{ '' if category.items|length == 1 else 's' }}</span></p>
+<section class="hero mb-4">
+  <span class="tile tile-lg tone-{{ category_tone(category.id) }}"><i class="bi bi-{{ category_icon(category.name) }}" aria-hidden="true"></i></span>
+  <h1 class="display-5 mb-2">{{ category.name }}</h1>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <span class="stat"><i class="bi bi-person-fill" aria-hidden="true"></i> {{ category.owner.name }}</span>
+    <span class="stat"><i class="bi bi-tag-fill" aria-hidden="true"></i> {{ n }} item{{ '' if n == 1 else 's' }}</span>
   </div>
   {% if owns %}
-  <div class="d-flex flex-wrap gap-2">
-    <a class="btn btn-primary" href="{{ url_for('catalog.item_new', category_id=category.id) }}">Add item</a>
-    <a class="btn btn-outline-primary" href="{{ url_for('catalog.category_edit', category_id=category.id) }}">Rename</a>
-    <a class="btn btn-outline-danger" href="{{ url_for('catalog.category_delete', category_id=category.id) }}">Delete</a>
+  <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('catalog.category_edit', category_id=category.id) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Rename</a>
+    <a class="btn btn-outline-danger btn-sm" href="{{ url_for('catalog.category_delete', category_id=category.id) }}"><i class="bi bi-trash3" aria-hidden="true"></i> Delete category</a>
   </div>
   {% endif %}
-</div>
+</section>
+{% if owns %}
+<a class="btn btn-outline-primary w-100 mb-3 py-2" href="{{ url_for('catalog.item_new', category_id=category.id) }}">
+  <i class="bi bi-plus-lg" aria-hidden="true"></i> Add a new item
+</a>
+{% endif %}
 {% if category.items %}
-<div class="accordion shadow-sm" id="items">
+<div class="accordion ic-accordion items" id="items" data-hover-open>
   {% for item in category.items %}
   <div class="accordion-item">
     <h2 class="accordion-header">
-      <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
               data-bs-target="#item-{{ item.id }}" aria-expanded="false" aria-controls="item-{{ item.id }}">
-        {{ item.name }}
+        <span class="tile tone-{{ category_tone(category.id) }}"><i class="bi bi-tag-fill" aria-hidden="true"></i></span>
+        <span class="title me-auto">{{ item.name }}</span>
       </button>
     </h2>
     <div id="item-{{ item.id }}" class="accordion-collapse collapse" data-bs-parent="#items">
       <div class="accordion-body">
-        {% if item.description %}<p>{{ item.description }}</p>{% else %}<p class="text-body-secondary">No description.</p>{% endif %}
+        {% if item.description %}<p class="mb-2">{{ item.description }}</p>{% else %}<p class="text-body-secondary mb-2">No description.</p>{% endif %}
         {% if g.user and g.user.id == item.owner_id %}
         <div class="d-flex flex-wrap gap-2">
-          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('catalog.item_edit', item_id=item.id) }}">Edit</a>
-          <a class="btn btn-outline-danger btn-sm" href="{{ url_for('catalog.item_delete', item_id=item.id) }}">Delete</a>
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('catalog.item_edit', item_id=item.id) }}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Edit</a>
+          <a class="btn btn-outline-danger btn-sm" href="{{ url_for('catalog.item_delete', item_id=item.id) }}"><i class="bi bi-trash3" aria-hidden="true"></i> Delete</a>
         </div>
         {% endif %}
       </div>
@@ -47,6 +54,6 @@
   {% endfor %}
 </div>
 {% else %}
-<p class="text-body-secondary">No items in this category yet.</p>
+<div class="empty"><i class="bi bi-inbox" aria-hidden="true"></i>No items in this category yet.</div>
 {% endif %}
 {% endblock %}

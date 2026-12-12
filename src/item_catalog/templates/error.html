@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% block title %}{{ code }} · Item Catalog{% endblock %}
 {% block content %}
-<div class="text-center py-5">
-  <h1 class="display-4 fw-semibold">{{ code }}</h1>
+<section class="hero py-5">
+  <span class="tile tile-lg tone-{{ 3 if code == 403 else 0 }}"><i class="bi bi-{{ 'shield-lock' if code == 403 else 'compass' }}" aria-hidden="true"></i></span>
+  <h1 class="display-4 mb-1">{{ code }}</h1>
   <p class="lead">{{ name }}</p>
   {% if code == 403 %}<p class="text-body-secondary">You can only change things you created.</p>
   {% elif code == 404 %}<p class="text-body-secondary">That page doesn't exist.</p>{% endif %}
-  <a class="btn btn-primary" href="{{ url_for('catalog.index') }}">Back to all categories</a>
-</div>
+  <a class="btn btn-primary" href="{{ url_for('catalog.index') }}"><i class="bi bi-house-door-fill" aria-hidden="true"></i> Back to Categories</a>
+</section>
 {% endblock %}

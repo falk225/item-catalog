@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-11 (Bootstrap 5 restored)
+**Last updated:** 2026-12-11 (UI polish, 2018 effects restored)
 
 ## Next
 
@@ -11,9 +11,24 @@
       `portfolio/media-src/itemcatalog-shot.mjs`, can produce them).
 - [ ] Optional, Evan: delete the old private GitHub repo `falk225/ItemCatalog`
       and the old server's Lightsail snapshot (holds the 2019 DB).
-- [ ] Decide whether to record D007–D009 (see session notes): no email
+- [ ] Decide whether to record D008–D010 (see session notes): no email
       collected; mount at `/ItemCatalog` on one canonical host; commits use the
       GitHub no-reply address.
+
+## 2026-12-11: UI polish, 2018 effects restored
+
+- Evan: the plain Bootstrap version was "pretty ugly", and asked whether all the
+  2018 effects were back. They weren't: hover-to-open, icons and input
+  placeholders were missing. All three restored (D007).
+- Indigo theme over Bootstrap variables (light + dark), gradient navbar, user
+  dropdown (account / privacy / sign out), centered hero banners with stats,
+  accordion cards with a colored icon tile per category (`ui.py` picks the
+  icon from the name, the color from the id), item chips, icons on buttons,
+  styled sign-in / delete / 404 pages.
+- Bootstrap Icons 1.13.2 vendored (sha512 checked against npm).
+- 42 tests. Playwright check (light, dark, mobile): hover opens after 180 ms, a
+  quick pass doesn't, click and tap work, dropdown opens, icon font loads, no
+  console errors or CSP violations.
 
 ## 2026-12-11: Bootstrap 5 restored
 

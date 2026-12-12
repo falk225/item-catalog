@@ -158,7 +158,27 @@ def test_pages_load_only_local_assets(client: FlaskClient) -> None:
     srcs = re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^"]+)"', html)
     assert any(s.endswith("bootstrap.min.css") for s in srcs)
     assert any(s.endswith("bootstrap.bundle.min.js") for s in srcs)
+    assert any(s.endswith("bootstrap-icons.min.css") for s in srcs)
     for s in srcs:
         assert s.startswith("/"), s
         assert client.get(s).status_code == 200, s
     assert "style=" not in html  # inline styles would be blocked by the CSP
+
+
+def test_icon_font_is_served_locally(client: FlaskClient) -> None:
+    css = client.get("/static/vendor/bootstrap-icons/bootstrap-icons.min.css")
+    assert css.status_code == 200
+    text = css.get_data(as_text=True)
+    assert 'url("fonts/' in text  # relative, so the font loads from this app
+    assert "url(http" not in text and 'url("http' not in text and "@import" not in text
+    font = client.get("/static/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2")
+    assert font.status_code == 200
+
+
+def test_category_icons() -> None:
+    from item_catalog.ui import DEFAULT_ICON, category_icon, category_tone
+
+    assert category_icon("Camping") == "tree-fill"
+    assert category_icon("ROAD TRIPPING") == "car-front-fill"
+    assert category_icon("Stamps") == DEFAULT_ICON
+    assert {category_tone(i) for i in range(12)} == set(range(6))

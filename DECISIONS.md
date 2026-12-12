@@ -60,3 +60,21 @@ OS via `static/js/theme.js`.
 Cards now open on click, not on hover as in 2018, because hover doesn't exist
 on touch screens; hover only highlights. To upgrade, replace the two files from
 a newer npm tarball after checking its integrity hash.
+
+## D007: Hover-to-open is back; Bootstrap Icons vendored (2026-12-11)
+
+Partly reverses D006, which made cards open on click only. Evan asked whether
+all of the 2018 effects were restored; hover-to-open was one of them. It is
+back, from `static/js/app.js`, with three differences from 2018:
+
+- Only on devices that really hover (`(hover: hover) and (pointer: fine)`), so
+  touch screens keep tap-to-open.
+- A 180 ms delay, so a pointer passing over the list doesn't pop cards open
+  and shift the layout under it.
+- An external script, not inline `onmouseover`, since the CSP blocks inline
+  handlers.
+
+The 2018 Font Awesome icons are replaced by Bootstrap Icons 1.13.2, vendored
+under `static/vendor/bootstrap-icons/` like Bootstrap: unmodified files from
+the npm tarball, checked against the registry's sha512. Its CSS loads the font
+by relative URL, so it works under the same `'self'`-only CSP.

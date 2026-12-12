@@ -12,7 +12,7 @@ from flask import Flask, Response, jsonify, render_template, request
 from werkzeug.exceptions import HTTPException
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from . import api, auth, catalog, cli
+from . import api, auth, catalog, cli, ui
 from .extensions import csrf, db, migrate, oauth
 
 MIGRATIONS_DIR = Path(__file__).parent / "migrations"
@@ -115,5 +115,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         from .forms import ConfirmForm
 
         return {"logout_form": ConfirmForm(), "demo_enabled": app.config["DEMO_LOGIN_ENABLED"]}
+
+    app.jinja_env.globals.update(category_icon=ui.category_icon, category_tone=ui.category_tone)
 
     return app
