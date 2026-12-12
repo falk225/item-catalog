@@ -2,34 +2,51 @@
 {% block title %}{{ category.name }} · Item Catalog{% endblock %}
 {% block content %}
 {% set owns = g.user and g.user.id == category.owner_id %}
-<p class="crumb"><a href="{{ url_for('catalog.index') }}">All categories</a></p>
-<div class="page-head">
-  <h1>{{ category.name }}</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('catalog.index') }}">Categories</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+  </ol>
+</nav>
+<div class="hero rounded-3 p-4 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+  <div>
+    <h1 class="display-6 fw-semibold mb-1">{{ category.name }}</h1>
+    <p class="text-body-secondary mb-0">Curated by {{ category.owner.name }} ·
+      <span class="badge rounded-pill text-bg-primary">{{ category.items|length }} item{{ '' if category.items|length == 1 else 's' }}</span></p>
+  </div>
   {% if owns %}
-  <div class="actions">
-    <a class="button" href="{{ url_for('catalog.item_new', category_id=category.id) }}">Add item</a>
-    <a href="{{ url_for('catalog.category_edit', category_id=category.id) }}">Rename</a>
-    <a class="danger" href="{{ url_for('catalog.category_delete', category_id=category.id) }}">Delete</a>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" href="{{ url_for('catalog.item_new', category_id=category.id) }}">Add item</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('catalog.category_edit', category_id=category.id) }}">Rename</a>
+    <a class="btn btn-outline-danger" href="{{ url_for('catalog.category_delete', category_id=category.id) }}">Delete</a>
   </div>
   {% endif %}
 </div>
-<p class="muted">Curated by {{ category.owner.name }}</p>
 {% if category.items %}
-<ul class="cards">
+<div class="accordion shadow-sm" id="items">
   {% for item in category.items %}
-  <li class="card">
-    <span class="card-title">{{ item.name }}</span>
-    {% if item.description %}<p>{{ item.description }}</p>{% endif %}
-    {% if g.user and g.user.id == item.owner_id %}
-    <div class="actions">
-      <a href="{{ url_for('catalog.item_edit', item_id=item.id) }}">Edit</a>
-      <a class="danger" href="{{ url_for('catalog.item_delete', item_id=item.id) }}">Delete</a>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse"
+              data-bs-target="#item-{{ item.id }}" aria-expanded="false" aria-controls="item-{{ item.id }}">
+        {{ item.name }}
+      </button>
+    </h2>
+    <div id="item-{{ item.id }}" class="accordion-collapse collapse" data-bs-parent="#items">
+      <div class="accordion-body">
+        {% if item.description %}<p>{{ item.description }}</p>{% else %}<p class="text-body-secondary">No description.</p>{% endif %}
+        {% if g.user and g.user.id == item.owner_id %}
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('catalog.item_edit', item_id=item.id) }}">Edit</a>
+          <a class="btn btn-outline-danger btn-sm" href="{{ url_for('catalog.item_delete', item_id=item.id) }}">Delete</a>
+        </div>
+        {% endif %}
+      </div>
     </div>
-    {% endif %}
-  </li>
+  </div>
   {% endfor %}
-</ul>
+</div>
 {% else %}
-<p class="muted">No items in this category yet.</p>
+<p class="text-body-secondary">No items in this category yet.</p>
 {% endif %}
 {% endblock %}

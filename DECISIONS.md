@@ -40,3 +40,23 @@ accounts older than a day, along with everything they created.
 Kept from the 2018 app. It keeps ownership simple: everything in a category
 belongs to one person, so deleting a category never deletes someone else's
 items.
+
+## D006: Bootstrap 5, served by the app itself (2026-12-11)
+
+The first cut of the rebuild dropped Bootstrap for one hand-written
+stylesheet and no JavaScript. That choice was never put to Evan, and it lost
+what made the 2018 app pleasant to use: colors, hover feedback and
+collapsible cards. Evan chose Bootstrap 5.
+
+It is vendored, not loaded from a CDN: `static/vendor/bootstrap/` holds the
+unmodified 5.3.9 `bootstrap.min.css` and `bootstrap.bundle.min.js` from the
+npm tarball, checked against the registry's sha512 before copying. A CDN would
+mean loosening the `'self'`-only Content-Security-Policy and would make the
+privacy page's "no third-party scripts" untrue. No jQuery: Bootstrap 5 doesn't
+need it. Pages use no inline `<script>` or `style=` (the CSP blocks both, and a
+test checks that every script and stylesheet is local). Light/dark follows the
+OS via `static/js/theme.js`.
+
+Cards now open on click, not on hover as in 2018, because hover doesn't exist
+on touch screens; hover only highlights. To upgrade, replace the two files from
+a newer npm tarball after checking its integrity hash.

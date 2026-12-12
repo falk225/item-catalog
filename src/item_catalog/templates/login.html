@@ -1,21 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Sign in · Item Catalog{% endblock %}
 {% block content %}
-<h1>Sign in</h1>
-<div class="stack narrow">
-  {% if google_enabled %}
-    <a class="button" href="{{ url_for('auth.google_start') }}">Sign in with Google</a>
-  {% endif %}
-  {% if demo_enabled %}
-    <form method="post" action="{{ url_for('auth.demo_login') }}">
-      {{ form.hidden_tag() }}
-      <button type="submit" class="secondary">Try it with a demo account</button>
-    </form>
-    <p class="muted">A demo account is yours alone and is removed after a day.</p>
-  {% endif %}
-  <p class="muted">Signing in with Google shares only your name and an account ID with this app. <a href="{{ url_for('catalog.privacy') }}">Privacy policy</a>.</p>
-  {% if not google_enabled and not demo_enabled %}
-    <p>Sign-in isn't configured on this server.</p>
-  {% endif %}
+<div class="card shadow-sm mx-auto signin">
+  <div class="card-body p-4">
+    <h1 class="h3 card-title mb-3 text-center">Sign in</h1>
+    <div class="d-grid gap-2">
+      {% if google_enabled %}
+        <a class="btn btn-primary" href="{{ url_for('auth.google_start') }}">Sign in with Google</a>
+      {% endif %}
+      {% if demo_enabled %}
+        <form method="post" action="{{ url_for('auth.demo_login') }}" class="d-grid m-0">
+          {{ form.hidden_tag() }}
+          <button type="submit" class="btn btn-outline-primary">Try it with a demo account</button>
+        </form>
+        <p class="small text-body-secondary mb-0">A demo account is yours alone and is removed after a day.</p>
+      {% endif %}
+    </div>
+    <hr>
+    <p class="small text-body-secondary mb-0">Signing in with Google shares only your name and an account ID with this app. <a href="{{ url_for('catalog.privacy') }}">Privacy policy</a>.</p>
+    {% if not google_enabled and not demo_enabled %}
+      <div class="alert alert-secondary mt-3 mb-0">Sign-in isn't configured on this server.</div>
+    {% endif %}
+  </div>
 </div>
 {% endblock %}

@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-11 (checkpoint after portfolio card)
+**Last updated:** 2026-12-11 (Bootstrap 5 restored)
 
 ## Next
 
@@ -11,9 +11,21 @@
       `portfolio/media-src/itemcatalog-shot.mjs`, can produce them).
 - [ ] Optional, Evan: delete the old private GitHub repo `falk225/ItemCatalog`
       and the old server's Lightsail snapshot (holds the 2019 DB).
-- [ ] Decide whether to record D006–D008 (see session notes): no email
+- [ ] Decide whether to record D007–D009 (see session notes): no email
       collected; mount at `/ItemCatalog` on one canonical host; commits use the
       GitHub no-reply address.
+
+## 2026-12-11: Bootstrap 5 restored
+
+- Evan asked where the 2018 app's Bootstrap look went (colors, hover, collapse).
+  The rebuild had dropped it without asking him; he chose Bootstrap 5 (D006).
+- Bootstrap 5.3.9 vendored under `static/vendor/bootstrap/` (sha512 checked
+  against npm). Categories and items are accordions again, flashes are
+  dismissible alerts, forms show Bootstrap validation, light/dark follows the OS.
+- CSP unchanged (`'self'` only); new test checks all scripts/styles are local and
+  no inline `style=`. 40 tests. Browser check (Playwright, desktop light + mobile
+  dark): accordion opens/closes, alert dismisses, 0 console errors or CSP
+  violations.
 
 ## 2026-12-11: public on GitHub
 

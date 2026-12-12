@@ -1,62 +1,21 @@
-:root {
-  --bg: #f7f7f5; --surface: #fff; --text: #1d1d1b; --muted: #6b6b66;
-  --border: #e2e2dc; --accent: #2f5d8a; --accent-text: #fff; --danger: #a33b2b;
-  color-scheme: light dark;
+/* Small additions on top of Bootstrap 5. */
+.page-width { max-width: 820px; }
+.navbar-brand { font-weight: 700; letter-spacing: .01em; }
+.hero { background: linear-gradient(135deg, var(--bs-primary-bg-subtle), var(--bs-info-bg-subtle)); }
+
+/* Hover feedback on the accordions and cards. */
+.accordion-button { transition: background-color .15s ease-in-out, color .15s ease-in-out; }
+.accordion-button:hover { background-color: var(--bs-primary-bg-subtle); }
+.accordion-button:not(.collapsed):hover { background-color: var(--bs-primary-border-subtle); }
+.accordion-item { transition: box-shadow .15s ease-in-out, transform .15s ease-in-out; }
+.accordion-item:hover { box-shadow: var(--bs-box-shadow-sm); position: relative; z-index: 1; }
+.lift { transition: box-shadow .15s ease-in-out, transform .15s ease-in-out; }
+.lift:hover { box-shadow: var(--bs-box-shadow); transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-button, .accordion-item, .lift { transition: none; }
+  .lift:hover { transform: none; }
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161615; --surface: #1f1f1d; --text: #ececea; --muted: #a0a09a;
-    --border: #33332f; --accent: #7fb0e0; --accent-text: #10202f; --danger: #e48a7b;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-a { color: var(--accent); }
-main { max-width: 760px; margin: 0 auto; padding: 1rem; }
-h1 { margin: .5rem 0; font-size: 1.75rem; }
-.site-header {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface);
-}
-.site-header nav { display: flex; align-items: center; gap: .75rem; }
-.brand { font-weight: 700; text-decoration: none; color: var(--text); }
-.who { color: var(--muted); text-decoration: none; }
-.who:hover { text-decoration: underline; }
-h2 { font-size: 1.2rem; margin-top: 1.5rem; }
-.site-footer { max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: var(--muted); font-size: .9rem; }
-.page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
-.crumb { margin: 0; font-size: .9rem; }
-.muted { color: var(--muted); }
-.cards { list-style: none; padding: 0; display: grid; gap: .75rem; }
-.card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  padding: .75rem 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem;
-}
-.card p { flex-basis: 100%; margin: .25rem 0 0; }
-.card-title { font-weight: 600; font-size: 1.1rem; }
-.badge { font-size: .8rem; padding: .1rem .5rem; border-radius: 999px; background: var(--border); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-.card .actions { flex-basis: 100%; font-size: .9rem; }
-.flashes { list-style: none; padding: .5rem 1rem; border-left: 4px solid var(--accent); background: var(--surface); }
-.stack { display: grid; gap: .5rem; }
-.narrow { max-width: 22rem; }
-label { font-weight: 600; }
-input, textarea {
-  font: inherit; padding: .5rem; border: 1px solid var(--border); border-radius: 6px;
-  background: var(--surface); color: var(--text); width: 100%;
-}
-textarea { min-height: 6rem; }
-.error { color: var(--danger); margin: 0; }
-button, .button {
-  font: inherit; cursor: pointer; display: inline-block; text-align: center; text-decoration: none;
-  padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--accent);
-  background: var(--accent); color: var(--accent-text);
-}
-button.secondary { background: transparent; color: var(--accent); width: 100%; }
-button.danger { background: var(--danger); border-color: var(--danger); color: var(--surface); }
-a.danger { color: var(--danger); }
-button.link { background: none; border: none; padding: 0; color: var(--accent); text-decoration: underline; }
-form.inline { display: inline; margin: 0; }
+.signin { max-width: 26rem; }
+/* Owner name sits at the right, next to the chevron (Bootstrap gives the chevron margin-left:auto). */
+@media (min-width: 576px) { #categories .accordion-button::after { margin-left: .75rem; } }

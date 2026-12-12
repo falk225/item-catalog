@@ -1,12 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Delete {{ thing }} · Item Catalog{% endblock %}
 {% block content %}
-<h1>Delete {{ thing }}?</h1>
-{% if detail %}<p>{{ detail }}</p>{% endif %}
-<p>This can't be undone.</p>
-<form method="post" class="actions">
-  {{ form.hidden_tag() }}
-  <button type="submit" class="danger">Delete</button>
-  <a href="{{ url_for('catalog.index') }}">Cancel</a>
-</form>
+<div class="card border-danger-subtle shadow-sm">
+  <div class="card-body">
+    <h1 class="h3 card-title">Delete {{ thing }}?</h1>
+    {% if detail %}<p>{{ detail }}</p>{% endif %}
+    <div class="alert alert-warning py-2">This can't be undone.</div>
+    <form method="post" class="d-flex flex-wrap gap-2 m-0">
+      {{ form.hidden_tag() }}
+      <button type="submit" class="btn btn-danger">Delete</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('catalog.index') }}">Cancel</a>
+    </form>
+  </div>
+</div>
 {% endblock %}

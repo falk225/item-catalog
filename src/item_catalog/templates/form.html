@@ -1,17 +1,23 @@
 {% extends "base.html" %}
 {% block title %}{{ title }} · Item Catalog{% endblock %}
 {% block content %}
-<h1>{{ title }}</h1>
-<form method="post" class="stack" novalidate>
-  {{ form.hidden_tag() }}
-  {% for field in form if field.widget.input_type != 'hidden' %}
-    <label for="{{ field.id }}">{{ field.label.text }}</label>
-    {{ field(maxlength=field.flags.max or none) }}
-    {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
-  {% endfor %}
-  <div class="actions">
-    <button type="submit">Save</button>
-    <a href="{{ request.referrer if request.referrer and request.referrer.startswith(request.host_url) else url_for('catalog.index') }}">Cancel</a>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h3 card-title mb-3">{{ title }}</h1>
+    <form method="post" novalidate class="m-0">
+      {{ form.hidden_tag() }}
+      {% for field in form if field.widget.input_type != 'hidden' %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ field.id }}">{{ field.label.text }}</label>
+        {{ field(class_="form-control" + (" is-invalid" if field.errors else ""), maxlength=field.flags.max or none, rows=4 if field.type == "TextAreaField" else none) }}
+        {% for error in field.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+      <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-outline-secondary" href="{{ request.referrer if request.referrer and request.referrer.startswith(request.host_url) else url_for('catalog.index') }}">Cancel</a>
+      </div>
+    </form>
   </div>
-</form>
+</div>
 {% endblock %}

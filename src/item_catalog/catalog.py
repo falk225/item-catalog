@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, url_for
 from sqlalchemy import func
+from sqlalchemy.orm import selectinload
 from werkzeug.wrappers import Response
 
 from .auth import login_required
@@ -29,6 +30,7 @@ def index() -> str:
     rows = db.session.execute(
         db.select(Category, func.count(Item.id))
         .outerjoin(Item)
+        .options(selectinload(Category.items), selectinload(Category.owner))
         .group_by(Category.id)
         .order_by(Category.name)
     ).all()

@@ -115,7 +115,7 @@ def test_validation_rejects_empty_and_too_long_names(client: FlaskClient) -> Non
     for bad in ("", "   ", "x" * 81):
         resp = client.post("/categories/new", data={"name": bad})
         assert resp.status_code == 200  # form re-rendered with an error
-        assert 'class="error"' in resp.get_data(as_text=True)
+        assert 'class="invalid-feedback"' in resp.get_data(as_text=True)
 
     n_after = db.session.execute(db.select(db.func.count(Category.id))).scalar_one()
     assert n_after == n_before
@@ -148,3 +148,17 @@ def test_html_is_escaped(client: FlaskClient) -> None:
 
 def test_healthz(app: Flask) -> None:
     assert app.test_client().get("/healthz").get_json() == {"status": "ok"}
+
+
+def test_pages_load_only_local_assets(client: FlaskClient) -> None:
+    """Bootstrap is served by the app itself, so the CSP can stay 'self'-only."""
+    import re
+
+    html = client.get("/").get_data(as_text=True)
+    srcs = re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^"]+)"', html)
+    assert any(s.endswith("bootstrap.min.css") for s in srcs)
+    assert any(s.endswith("bootstrap.bundle.min.js") for s in srcs)
+    for s in srcs:
+        assert s.startswith("/"), s
+        assert client.get(s).status_code == 200, s
+    assert "style=" not in html  # inline styles would be blocked by the CSP
